@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
-import Script from "next/script";
 import { Geist, Geist_Mono } from "next/font/google";
-import { ThemeProvider } from "@/providers/theme-provider";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -15,8 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "MyDrPro — Welcome",
-  description: "MyDrPro sample application built with Next.js and Tailwind CSS.",
+  title: "Dr. P. Meghana — General & Laparoscopic Surgeon | MyDrPro",
+  description:
+    "Dr. P. Meghana, MBBS, MS (General Surgery). Laparoscopic surgery, hernia, gallbladder, appendix, piles, fissure, fistula, breast & thyroid lumps, and wound care in Hyderabad. Book an appointment.",
 };
 
 export default function RootLayout({
@@ -25,17 +24,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full scroll-smooth antialiased`}
-      suppressHydrationWarning
-    >
-      <body className="min-h-full bg-background text-foreground">
-        <Script id="theme-init" strategy="beforeInteractive">
-          {`(function(){try{var t=localStorage.getItem('theme');var d=window.matchMedia('(prefers-color-scheme: dark)').matches;var theme=t||(d?'dark':'light');document.documentElement.setAttribute('data-theme',theme);document.documentElement.style.colorScheme=theme;}catch(e){}})();`}
-        </Script>
-        <ThemeProvider>{children}</ThemeProvider>
-      </body>
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full`}>
+      <body className="min-h-full">{children}</body>
     </html>
   );
 }

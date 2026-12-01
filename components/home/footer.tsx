@@ -1,14 +1,16 @@
 import { MaxWidth } from "@/components/layout";
-import { APP_NAME } from "@/lib/constants/home";
+import { CLINIC, DOCTOR } from "@/lib/constants/home";
 
 export function Footer() {
   return (
-    <footer id="contact" className="mt-auto border-t border-border py-8">
-      <MaxWidth className="flex flex-col items-center justify-between gap-2 text-sm text-muted-foreground sm:flex-row">
+    <footer className="mt-auto bg-brand-900 py-6 text-sm text-brand-100">
+      <MaxWidth className="flex flex-col items-center justify-between gap-2 sm:flex-row">
         <p>
-          &copy; {new Date().getFullYear()} {APP_NAME}. All rights reserved.
+          &copy; {new Date().getFullYear()} {CLINIC.name}
         </p>
-        <p>Built with Next.js &amp; Tailwind CSS</p>
+        <p>
+          {DOCTOR.name} · {DOCTOR.degrees}
+        </p>
       </MaxWidth>
     </footer>
   );
