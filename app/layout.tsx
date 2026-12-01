@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { APP_NAME, DOCTOR, SEO, SITE_URL } from "@/lib/constants/home";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -13,9 +14,26 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Dr. P. Meghana — General & Laparoscopic Surgeon | MyDrPro",
-  description:
-    "Dr. P. Meghana, MBBS, MS (General Surgery). Laparoscopic surgery, hernia, gallbladder, appendix, piles, fissure, fistula, breast & thyroid lumps, and wound care in Hyderabad. Book an appointment.",
+  metadataBase: new URL(SITE_URL),
+  title: { default: SEO.title, template: `%s | ${APP_NAME}` },
+  description: SEO.description,
+  keywords: SEO.keywords,
+  authors: [{ name: DOCTOR.name }],
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    url: "/",
+    siteName: `${DOCTOR.name} — ${DOCTOR.title}`,
+    title: SEO.title,
+    description: SEO.description,
+  },
+  twitter: { card: "summary", title: SEO.title, description: SEO.description },
+  robots: { index: true, follow: true },
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION,
+    other: process.env.BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION } : undefined,
+  },
 };
 
 export default function RootLayout({

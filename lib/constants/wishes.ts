@@ -26,6 +26,7 @@ export const WISHES = {
     { caption: "Your most beautiful smile", src: "/yourBeautifulSmile.JPG" },
     { caption: "Our favourite trip", src: "/ourFavTrip.JPG" },
     { caption: "Celebrating you", src: "/celebratingYou.jpg" },
+    { caption: "Little us, destined from the start", src: "/childPic.jpg" },
     { caption: "Us, always", src: "/usAlways.jpg" },
   ] as IWishPhoto[],
   reasons: [

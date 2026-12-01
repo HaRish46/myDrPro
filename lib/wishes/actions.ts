@@ -25,7 +25,7 @@ export async function signIn(prev: SignInState, formData: FormData): Promise<Sig
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax",
     path: PORTAL_PATH,
-    maxAge: 60 * 60 * 24 * 30,
+    maxAge: 60,
   });
   redirect(PORTAL_PATH, RedirectType.replace);
 }

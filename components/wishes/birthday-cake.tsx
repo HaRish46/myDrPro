@@ -15,12 +15,25 @@ interface IBurst {
 
 const CANDLES = ["bg-blush-300", "bg-brand-500", "bg-blush-400"];
 
+type CandleState = "unlit" | "lit" | "blown";
+
+const COPY: Record<CandleState, { title: string; text: string }> = {
+  unlit: { title: "Make a wish", text: "Light the candles, close your eyes, and make a wish." },
+  lit: { title: "Make a wish", text: "Close your eyes, make a wish, and blow out the candles." },
+  blown: { title: `Happy Birthday, ${WISHES.name}`, text: WISHES.wish },
+};
+
 export function BirthdayCake() {
-  const [blown, setBlown] = useState(false);
+  const [state, setState] = useState<CandleState>("unlit");
   const [bursts, setBursts] = useState<IBurst[]>([]);
 
+  const light = () => {
+    setBursts([]);
+    setState("lit");
+  };
+
   const blow = () => {
-    setBlown(true);
+    setState("blown");
     setBursts(
       Array.from({ length: 28 }, (_, id) => {
         const angle = Math.random() * Math.PI * 2;
@@ -32,8 +45,8 @@ export function BirthdayCake() {
 
   return (
     <section className="relative px-6 py-24 text-center">
-      <h2 className="font-script text-6xl text-brand-800">{blown ? `Happy Birthday, ${WISHES.name}` : "Make a wish"}</h2>
-      <p className="mt-3 text-slate-500">{blown ? WISHES.wish : "Close your eyes, make a wish, and blow out the candles."}</p>
+      <h2 className="font-script text-6xl text-brand-800">{COPY[state].title}</h2>
+      <p className="mt-3 text-slate-500">{COPY[state].text}</p>
 
       <div className="relative mx-auto mt-16 w-72">
         {bursts.map((b) => (
@@ -46,10 +59,16 @@ export function BirthdayCake() {
         ))}
 
         <div className="flex justify-center gap-10">
-          {CANDLES.map((color) => (
+          {CANDLES.map((color, i) => (
             <div key={color} className="flex flex-col items-center">
-              <div className="h-7">
-                {!blown && <div className="h-7 w-3.5 animate-flicker rounded-[50%_50%_50%_50%/60%_60%_40%_40%] bg-gradient-to-t from-orange-400 via-amber-300 to-yellow-100 shadow-[0_0_18px_6px_rgba(253,186,116,0.6)]" />}
+              <div className="relative h-7 w-3.5">
+                {state === "lit" && (
+                  <div className="h-full w-full origin-bottom animate-ignite" style={{ animationDelay: `${i * 250}ms` }}>
+                    <div className="h-full w-full animate-flicker rounded-[50%_50%_50%_50%/60%_60%_40%_40%] bg-gradient-to-t from-orange-400 via-amber-300 to-yellow-100 shadow-[0_0_18px_6px_rgba(253,186,116,0.6)]" />
+                  </div>
+                )}
+                {state === "blown" && <span className="absolute bottom-0 left-1/2 -ml-2 h-4 w-4 animate-smoke rounded-full bg-slate-400/50 blur-sm" />}
+                <span className="absolute -bottom-0.5 left-1/2 h-1.5 w-0.5 -translate-x-1/2 rounded-full bg-slate-600" />
               </div>
               <div className={`h-14 w-3 rounded-sm ${color} [background-image:repeating-linear-gradient(45deg,transparent,transparent_4px,rgba(255,255,255,0.6)_4px,rgba(255,255,255,0.6)_8px)]`} />
             </div>
@@ -63,13 +82,19 @@ export function BirthdayCake() {
       </div>
 
       <div className="mt-12">
-        {blown ? (
-          <Button variant="outline" onClick={() => { setBlown(false); setBursts([]); }}>
-            Light the candles again
+        {state === "unlit" && (
+          <Button onClick={light} className="rounded-full px-8">
+            Light the candles
           </Button>
-        ) : (
+        )}
+        {state === "lit" && (
           <Button onClick={blow} className="rounded-full px-8">
             Blow the candles
+          </Button>
+        )}
+        {state === "blown" && (
+          <Button variant="outline" onClick={light}>
+            Light the candles again
           </Button>
         )}
       </div>

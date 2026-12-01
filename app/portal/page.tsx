@@ -6,6 +6,7 @@ import { LoveLetter } from "@/components/wishes/love-letter";
 import { PhotoGallery } from "@/components/wishes/photo-gallery";
 import { PromiseNote } from "@/components/wishes/promise-note";
 import { Reasons } from "@/components/wishes/reasons";
+import { SessionGuard } from "@/components/wishes/session-guard";
 import { SurpriseIntro } from "@/components/wishes/surprise-intro";
 import { WishesHero } from "@/components/wishes/wishes-hero";
 import { WISHES } from "@/lib/constants/wishes";
@@ -18,6 +19,7 @@ export default async function PortalPage() {
 
   return (
     <main className="relative overflow-hidden bg-gradient-to-b from-blush-100 via-blush-50 to-white">
+      <SessionGuard />
       <SurpriseIntro />
       <FloatingHearts />
       <WishesHero />

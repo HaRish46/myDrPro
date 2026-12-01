@@ -49,11 +49,7 @@ export function LoginForm() {
         </div>
       </label>
 
-      <div className="flex items-center justify-between text-sm">
-        <label className="flex items-center gap-2 text-slate-600">
-          <input type="checkbox" name="remember" defaultChecked className="h-4 w-4 rounded border-slate-300 accent-brand-600" />
-          Keep me signed in
-        </label>
+      <div className="flex justify-end text-sm">
         <button type="button" onClick={() => setShowHelp(!showHelp)} className="font-medium text-brand-700 hover:underline">
           Forgot password?
         </button>

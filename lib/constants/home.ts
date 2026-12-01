@@ -17,12 +17,40 @@ import type { IQualification, IService, IStep, ITiming } from "@/types";
 
 export const APP_NAME = "MyDrPro";
 
+export const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000");
+
+export const SEO = {
+  title: "Dr. P. Meghana — General & Laparoscopic Surgeon in Hyderabad",
+  description:
+    "Dr. P. Meghana, MBBS, MS (General Surgery) — General & Laparoscopic Surgeon in Hyderabad. Treatment for hernia, gallbladder stones, appendicitis, piles, fissure, fistula, breast & thyroid lumps, varicose veins and diabetic foot. Book an appointment.",
+  keywords: [
+    "Dr P Meghana",
+    "Dr. P. Meghana surgeon",
+    "general surgeon in Hyderabad",
+    "laparoscopic surgeon Hyderabad",
+    "best general surgeon near me",
+    "hernia surgery Hyderabad",
+    "gallbladder stone surgery Hyderabad",
+    "appendicitis surgery",
+    "piles fissure fistula treatment Hyderabad",
+    "breast lump surgeon",
+    "thyroid surgery Hyderabad",
+    "varicose veins treatment",
+    "diabetic foot care Hyderabad",
+    "lady surgeon Hyderabad",
+  ],
+};
+
 // TODO: replace placeholder contact details, timings and numbers with real clinic information.
 export const CLINIC = {
   name: "Dr. P. Meghana Surgical Clinic",
   phone: "+91 98765 43210",
   whatsapp: "919876543210",
   address: "Plot 12, Main Road, Hyderabad 500055",
+  addressParts: { street: "Plot 12, Main Road", city: "Hyderabad", region: "Telangana", postalCode: "500055", country: "IN" },
+  openingHours: ["Mo-Sa 10:00-13:00", "Mo-Sa 17:00-20:30"],
   timings: [
     { days: "Mon – Sat", hours: "10:00 AM – 1:00 PM, 5:00 PM – 8:30 PM" },
     { days: "Sunday", hours: "By appointment only" },

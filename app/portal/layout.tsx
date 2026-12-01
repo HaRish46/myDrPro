@@ -5,7 +5,7 @@ const script = Great_Vibes({ weight: "400", subsets: ["latin"], variable: "--fon
 const hand = Caveat({ subsets: ["latin"], variable: "--font-caveat" });
 
 export const metadata: Metadata = {
-  title: "Dashboard | MyDrPro Portal",
+  title: { absolute: "Dashboard | MyDrPro Portal" },
   robots: { index: false, follow: false, nocache: true },
 };
 

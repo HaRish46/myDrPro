@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { CalendarCheck, ClipboardList, ShieldCheck, Stethoscope, Users } from "lucide-react";
+import { CalendarCheck, ClipboardList, Clock, ShieldCheck, Stethoscope, Users } from "lucide-react";
 import Link from "next/link";
 import { LoginForm } from "@/components/login/login-form";
 import { APP_NAME, CLINIC } from "@/lib/constants/home";
 
 export const metadata: Metadata = {
-  title: `Sign in | ${APP_NAME} Portal`,
+  title: { absolute: `Sign in | ${APP_NAME} Portal` },
   robots: { index: false, follow: false },
 };
 
@@ -15,7 +15,9 @@ const PORTAL_FEATURES = [
   { icon: Users, text: "Coordinate with your clinic team" },
 ];
 
-export default function LoginPage() {
+export default async function LoginPage({ searchParams }: PageProps<"/login">) {
+  const { reason } = await searchParams;
+
   return (
     <main className="grid min-h-screen bg-slate-50 lg:grid-cols-2">
       <section className="relative hidden overflow-hidden bg-brand-800 p-12 text-white lg:flex lg:flex-col lg:justify-between">
@@ -55,12 +57,17 @@ export default function LoginPage() {
           <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm sm:p-10">
             <h2 className="text-2xl font-bold text-slate-900">Sign in to your account</h2>
             <p className="mt-1 text-sm text-slate-500">Enter your credentials to access the portal.</p>
+            {reason === "timeout" && (
+              <p className="mt-6 flex items-center gap-2 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+                <Clock className="h-4 w-4 shrink-0" /> You were signed out due to inactivity.
+              </p>
+            )}
             <div className="mt-8">
               <LoginForm />
             </div>
           </div>
           <p className="mt-6 flex items-center justify-center gap-2 text-xs text-slate-500">
-            <ShieldCheck className="h-4 w-4 text-brand-600" /> Secure sign-in for authorised clinic staff
+            <ShieldCheck className="h-4 w-4 text-brand-600" /> Secure sign-in · sessions end after 2 minutes of inactivity
           </p>
           <p className="mt-2 text-center text-xs">
             <Link href="/" className="text-slate-500 hover:text-brand-700">
